@@ -1,74 +1,31 @@
 .scene-replays {
-  --violet:#714184;
-  --accent:#2765b3;
-  --border:#e2dee8;
   scroll-margin-top:4.5rem;
-  color:#292332;
-  font-variant-numeric:tabular-nums;
-  padding-bottom:clamp(2.4rem,5vw,4.5rem);
+  padding-bottom:clamp(2rem,5vw,4rem);
 }
-.scene-replays .replay-lead {text-align:center;color:#625b6a;margin:.8rem 0 1.3rem;line-height:1.5}
-.replay-controls:not([hidden]) {
-  display:flex;align-items:center;gap:1.1rem;
-  max-width:40rem;margin:auto;padding:.28rem .9rem .28rem .3rem;
-  background:#f3eff6;border-radius:2rem;
-}
-.replay-controls button,.replay-top button {border:0;background:var(--violet);color:white;border-radius:2rem;font-weight:600}
-.replay-controls button {padding:.62rem 0;width:6.3rem;flex:none;font-size:.9rem}
-.replay-controls button:hover,.replay-top button:hover {background:#512c61}
-.replay-controls input {flex:1;min-width:0;accent-color:var(--violet);cursor:pointer}
-.replay-controls output {font:600 .88rem var(--mono);white-space:nowrap}
-.replay-row[data-dataset="HM3D"] {--accent:#09756d}
+.replay-row + .replay-row {margin-top:clamp(1.5rem,3.2vw,2.6rem)}
 .replay-row h3 {
-  display:flex;align-items:center;gap:.8rem;margin:1.35rem 0 .65rem;
-  color:var(--accent);font:600 1.22rem/1.15 "Noto Sans",sans-serif;
+  margin:0 0 .85rem;
+  color:#363636;
+  font:600 clamp(1.15rem,1.8vw,1.5rem)/1.25 "Noto Sans",sans-serif;
+  letter-spacing:-.03em;
 }
-.replay-row h3::after {content:"";flex:1;height:1px;background:var(--border)}
-.replay-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem}
-.replay-tile {
-  display:block;background:white;text-decoration:none;overflow:hidden;
-  border:1px solid var(--border);border-radius:.85rem;box-shadow:0 6px 18px #33204008;
-  padding:.75rem .7rem;cursor:zoom-in;container-type:inline-size;
+.replay-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:clamp(.7rem,1.7vw,1.45rem);
 }
-.replay-tile:hover,.replay-tile:focus-visible {border-color:var(--accent);box-shadow:0 4px 16px #39264516}
-.replay-name,.replay-score,.replay-top,.replay-reading {display:flex;align-items:center;justify-content:space-between}
-.replay-name {font:600 clamp(.63rem,6.1cqw,.91rem)/1.3 var(--mono);color:#3b3444}
-.replay-name svg {width:1rem;height:1rem;stroke:#80768b;fill:none;stroke-width:1.7;stroke-linecap:round}
-.replay-tile:hover svg {stroke:var(--accent)}
-.replay-tile video {display:block;pointer-events:none;width:100%;height:auto;aspect-ratio:25/22;margin:.3rem 0}
-.replay-score {font-size:clamp(.65rem,6cqw,.86rem);color:#51475c;line-height:1.4}
-.replay-score b {font-weight:650;color:var(--accent)}
-.replay-note,.scene-replays details {color:#625b6a;font-size:.9rem;line-height:1.55}
-.replay-note {margin-top:1.15rem}
-.scene-replays details p {max-width:none;font-size:inherit}
-#replay-dialog {
-  border:0;color:#292332;background:white;border-radius:1.15rem;
-  padding:.9rem;width:min(96vw,51rem,90dvh);overflow:auto;
+.replay-grid video {
+  width:100%;
+  height:auto;
+  aspect-ratio:25/22;
+  display:block;
+  object-fit:contain;
+  background:white;
+  border:1px solid #dfdbe2;
+  border-radius:.75rem;
+  overflow:hidden;
 }
-#replay-dialog::backdrop {background:#140d22ba;backdrop-filter:blur(6px)}
-#replay-dialog video {width:100%;aspect-ratio:25/22;display:block}
-.replay-top {margin-bottom:.45rem;gap:.7rem}
-.replay-top h3 {font:600 clamp(.88rem,3.5vw,1.1rem) "Noto Sans",sans-serif}
-.replay-top button {font:1.5rem/1 Arial,sans-serif;width:2.2rem;height:2.2rem;flex:none}
-.replay-reading {font-size:clamp(.76rem,2.8vw,1rem);font-weight:600;margin-top:.8rem;gap:.55rem;flex-wrap:wrap}
-@container (max-width:11rem) {
-  .replay-name svg {display:none}
-  .replay-score {display:grid;font-size:.74rem;gap:.1rem}
-  .replay-name {font-size:.74rem;min-height:2.6em}
-  .replay-name span {overflow-wrap:anywhere}
-}
-@media(max-width:60rem) {
-  .replay-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:600px) {
-  .scene-replays .replay-lead {font-size:.9rem;margin-bottom:.9rem}
-  .replay-row h3 {font-size:1.05rem}
-  .replay-controls {gap:.4rem;padding-right:.6rem}
-  .replay-controls button {font-size:.8rem;width:4.9rem}
-  .replay-controls output {font-size:.71rem}
-  .replay-grid {gap:.5rem}
-  .replay-tile {padding:.55rem .35rem}
-  .replay-name {font-size:min(12cqw,.76rem)}
-  .replay-score {font-size:min(13cqw,.77rem)}
-  .replay-note {font-size:.82rem}
+@media(max-width:50rem) {
+  .replay-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+  .replay-grid video {border-radius:.55rem}
 }
