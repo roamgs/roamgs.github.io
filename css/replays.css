@@ -79,13 +79,19 @@
 .scene-group h3::before {content:"";width:.3rem;height:1rem;border-radius:1em;background:currentColor}
 .scene-group h3::after {content:"";height:1px;flex:1;background:linear-gradient(to right,var(--tint),#eae6ee)}
 .scene-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.46rem,1.05vw,.88rem)}
+.scene-cell {
+  position:relative;aspect-ratio:25/22;
+  --left:-15.5%;--top:-15.5%;--size:131%;
+}
+.scene-cell:first-child {--left:-5%;--top:-5%}
+.scene-cell:last-child {--left:-26%}
 .scene-tile {
-  position:relative; display:grid; place-items:center; width:100%; min-width:0; padding:0;
+  position:absolute; left:0; top:0; display:grid; place-items:center; width:100%; min-width:0; padding:0;
   aspect-ratio:25 / 22; overflow:hidden; isolation:isolate;
   border:1px solid #e7e3ed; border-radius:1rem;
   background:radial-gradient(ellipse 72% 62% at 50% 104%,var(--tint),transparent),white;
   box-shadow:0 3px 7px #44234d05,0 6px 16px -14px #31214259; color:var(--tone);
-  transform:perspective(45rem) translateY(0) rotateX(0) rotateY(0) scale(1);
+  transform:perspective(45rem) translateY(0) rotateX(0) rotateY(0);
   -webkit-tap-highlight-color:transparent;
 }
 .scene-tile::before {
@@ -104,10 +110,10 @@
 .scene-tile:is(:focus-visible,.is-raised) {
   z-index:4; border-color:var(--tone);background-color:white;
   box-shadow:0 2px 5px #3620410a,0 14px 32px -12px #2d1e4659,0 23px 44px -14px var(--glow);
-  transform:perspective(45rem) translateY(-.5rem) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--zoom,1.31));
+  /* Resize the surface so that the enlarged clip keeps its native detail. */
+  width:var(--size);left:var(--left);top:var(--top);
+  transform:perspective(45rem) translateY(-.5rem) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
 }
-.scene-tile:first-child {transform-origin:18% 16%}
-.scene-tile:last-child {transform-origin:82% 50%}
 @media (prefers-reduced-motion:no-preference) {
   .scene-stack img,.scene-toggle,.scene-toggle svg {transition:transform .44s cubic-bezier(.16,.9,.3,1.2),background-color .22s,color .22s}
   .scene-disclosure summary:is(:hover,:focus-visible) .scene-stack img:first-child {--offset:-59%;--angle:-19deg}
@@ -115,11 +121,11 @@
   .scene-disclosure summary:is(:hover,:focus-visible) .scene-stack img:last-child {--angle:2deg;--lift:-10%}
   .scene-disclosure[open] .scene-body {animation:scene-reveal .32s ease-out}
   @keyframes scene-reveal {from {opacity:0;transform:translateY(-5px)}}
-  .scene-tile {transition:transform .32s cubic-bezier(.2,.83,.3,1),box-shadow .3s,border-color .25s}
+  .scene-tile {transition:width .25s ease-out,top .25s ease-out,left .25s ease-out,transform .22s,box-shadow .3s,border-color .25s}
   .scene-tile.is-raised {transition-duration:.22s}
 }
 @media (prefers-reduced-motion:reduce) {
-  .scene-tile:is(:focus-visible,.is-raised) {transform:none}
+  .scene-tile:is(:focus-visible,.is-raised) {transform:none;width:100%;left:0;top:0}
 }
 @media(max-width:900px){
   .scene-disclosure summary {min-height:6.6rem;padding:.8rem 1rem;gap:1.15rem}
@@ -127,9 +133,8 @@
   .scene-toggle {padding:.72rem}
   .scene-toggle span {display:none!important}
   .scene-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .scene-tile {--zoom:1.12}
-  .scene-tile:nth-child(odd) {transform-origin:12% 19%}
-  .scene-tile:nth-child(even) {transform-origin:88% 50%}
+  .scene-cell:nth-child(odd) {--left:-1%;--top:-3%;--size:112%}
+  .scene-cell:nth-child(even) {--left:-11%;--top:-3%;--size:112%}
 }
 @media(max-width:600px){
   .scene-disclosure {border-radius:1.1rem}
