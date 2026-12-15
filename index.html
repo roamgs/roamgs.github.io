@@ -216,9 +216,7 @@ summary:hover {color: var(--ink)}
 .actions {display:flex;justify-content:center;gap:.55rem;flex-wrap:wrap;margin-top:clamp(1.4rem,3svh,2.3rem)}
 .actions a {display:inline-flex; gap:.65rem; align-items:center;justify-content:center;border-radius:999px; padding:.86rem 1.28rem; border:1px solid #fff9; background:#fffc; backdrop-filter:blur(15px);color:#282129;font-size:.93rem;font-weight:620;box-shadow:0 3px 12px #29223112}
 .actions .paper-link {color:white;background:#26232d;border-color:#26232d}
-.actions .code-status {display:inline-flex;align-items:center;gap:.45rem;padding:.5rem .85rem;border-radius:999px;background:#f3eff6;color:#594e63;font-size:.9rem;font-weight:560;white-space:nowrap}
-.code-status .ui-icon {fill:currentColor;stroke:none}
-[data-theme="dark"] .actions .code-status {background:#342c3b;color:#e1d6e7}
+.code-link .ui-icon {fill:currentColor;stroke:none}
 .actions a:hover {box-shadow:0 3px 18px #29223136}
 .triangle {width:0;height:0;border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent}
 .transport {min-height:3.1rem; justify-content:center}
@@ -255,7 +253,7 @@ summary:hover {color: var(--ink)}
 <link rel="stylesheet" href="css/gallery-glass.css?v=wordmark-edge">
 <link rel="stylesheet" href="css/results.css?v=stacked-centered">
 <link rel="stylesheet" href="css/theme.css?v=frame-cutout">
-<link rel="stylesheet" href="css/replays.css?v=clean">
+<link rel="stylesheet" href="css/replays.css?v=scenes-1">
 </head>
 <body>
 
@@ -310,16 +308,18 @@ summary:hover {color: var(--ink)}
     <div class="actions">
       <a class="paper-link" href="#comparison">
         <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
-        Watch comparisons
+        <span class="action-long">Watch comparisons</span><span class="action-short">Videos</span>
       </a>
       <a href="https://arxiv.org/abs/2611.30802" aria-label="Paper on arXiv">
         <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2H6a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M13 2v6h6M8 12h8m-8 4h6"/></svg>
         Paper
       </a>
-      <span class="code-status">
+      <a class="code-link" href="https://github.com/JiaweiJiang-source/ROAM-GS" target="_blank" rel="noopener noreferrer"
+         title="Private GitHub repository · Access required" aria-label="Code on GitHub (private repository, access required)">
         <svg class="ui-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        <span><span class="sr-only">GitHub </span>Code coming soon</span>
-      </span>
+        <span>Code</span>
+        <span class="code-badge">Private</span>
+      </a>
     </div>
   </div>
   <figure class="hero-scene">
@@ -339,8 +339,8 @@ summary:hover {color: var(--ink)}
       <li><a href="#comparison">Videos</a></li>
       <li><a href="#abstract">Abstract</a></li>
       <li><a href="#overview">Overview</a></li>
+      <li><a href="#scenes" aria-label="Additional Videos"><span>More videos</span><span>Scenes</span></a></li>
       <li><a href="#results">Results</a></li>
-      <li><a href="#replays">Replays</a></li>
     </ul>
 </nav>
 <section id="comparison" class="demos" aria-labelledby="compare-title">
@@ -650,6 +650,77 @@ if (sceneAnchor && document.getElementById(sceneAnchor[1])) {
     <figcaption class="method-overview"><strong><span class="method-name">ROAM-GS</span> is a <span class="concept training-free">training-free</span> framework for active multi-room reconstruction.</strong> At time t, the agent first records a posed RGB-D capture, which incrementally updates the 3D Gaussian map, the voxel occupancy grid, and the <strong class="concept memory">Surface Reconstruction Memory</strong> of post-update defects and viewing directions. A <strong class="concept goal">persistent goal</strong> is then held across decisions, crediting transit with the value still remaining at its target region, while <strong class="concept views">selective views</strong> score variable-horizon prefixes toward candidate goals by rendering-free projection through the memory under a single score S&nbsp;=&nbsp;B&nbsp;+&nbsp;V. The agent executes the highest-scoring prefix without sensing and captures only at its endpoint, releasing the goal once arrival captures stop measurably improving it, before repeating this process in the next planning loop. In this figure, the persistent goal runs through the search, travel, and observe stages at the top; below, the orange pose marks the endpoint that is actually captured, while the hollow query poses along the route are credited from memory without being captured.</figcaption>
   </figure>
 </section>
+<section id="scenes" class="results scene-gallery" aria-labelledby="scenes-title">
+  <details class="scene-disclosure">
+    <summary>
+      <span class="scene-stack" aria-hidden="true">
+        <img src="static/replays/hm829.jpg" alt="" loading="lazy" width="800" height="704">
+        <img src="static/replays/hs103997643_171030747.jpg" alt="" loading="lazy" width="800" height="704">
+        <img src="static/replays/hm824.jpg" alt="" loading="lazy" width="800" height="704">
+      </span>
+      <span class="scene-copy">
+        <span id="scenes-title" role="heading" aria-level="2">Additional Videos</span>
+        <span class="scene-caption">Multi-room reconstruction in eight HSSD and HM3D scenes.</span>
+      </span>
+      <span class="scene-toggle" aria-hidden="true">
+        <span class="scene-open">Show videos</span><span class="scene-close">Hide videos</span>
+        <svg viewBox="0 0 20 20"><path d="m5 8 5 5 5-5"/></svg>
+      </span>
+    </summary>
+    <div class="scene-body">
+      <div class="scene-group" data-set="HSSD">
+        <h3>HSSD</h3>
+        <div class="scene-grid">
+          <button class="scene-tile" type="button" aria-label="HSSD reconstruction 1" aria-pressed="false">
+            <video autoplay loop muted playsinline preload="none" width="800" height="704" aria-hidden="true"
+              poster="static/replays/hs102816615.jpg" data-src="static/replays/hs102816615.mp4"
+              data-framing="[[1.788,0.29,0.262],[1.684,0.224,0.237],[1.466,0.091,0.188],[1.199,-0.011,0.13],[1.203,-0.014,0.079],[1.209,-0.029,0.034],[1.212,-0.032,0.016],[1.214,-0.033,0.007],[1.214,-0.034,0.004],[1.214,-0.035,0.004],[1.214,-0.035,0.003],[1.214,-0.036,0.003],[1.214,-0.036,0.002],[1.176,-0.031,0.002],[1.14,-0.025,0.001],[1.106,-0.022,0.001],[1.076,-0.019,0.0],[1.049,-0.014,0.0],[1.0,0.0,0.0]]"></video>
+          </button>
+          <button class="scene-tile" type="button" aria-label="HSSD reconstruction 2" aria-pressed="false">
+            <video autoplay loop muted playsinline preload="none" width="800" height="704" aria-hidden="true"
+              poster="static/replays/hs103997643_171030747.jpg" data-src="static/replays/hs103997643_171030747.mp4"
+              data-framing="[[1.649,-0.022,-0.224],[1.426,-0.043,-0.128],[1.419,-0.082,-0.117],[1.31,-0.119,-0.072],[1.147,-0.093,-0.013],[1.147,-0.09,-0.005],[1.139,-0.073,0.002],[1.106,-0.038,0.003],[1.0,0.0,0.0]]"></video>
+          </button>
+          <button class="scene-tile" type="button" aria-label="HSSD reconstruction 3" aria-pressed="false">
+            <video autoplay loop muted playsinline preload="none" width="800" height="704" aria-hidden="true"
+              poster="static/replays/hs103997895_171031182.jpg" data-src="static/replays/hs103997895_171031182.mp4"
+              data-framing="[[1.791,0.323,-0.034],[1.742,0.325,-0.06],[1.622,0.316,-0.044],[1.574,0.28,-0.036],[1.424,0.203,-0.025],[1.0,0.0,0.0]]"></video>
+          </button>
+          <button class="scene-tile" type="button" aria-label="HSSD reconstruction 4" aria-pressed="false">
+            <video autoplay loop muted playsinline preload="none" width="800" height="704" aria-hidden="true"
+              poster="static/replays/hs102816852.jpg" data-src="static/replays/hs102816852.mp4"
+              data-framing="[[1.768,0.44,-0.066],[1.685,0.346,-0.056],[1.526,0.248,-0.041],[1.264,0.132,-0.027],[1.0,0.0,0.0]]"></video>
+          </button>
+        </div>
+      </div>
+      <div class="scene-group" data-set="HM3D">
+        <h3>HM3D</h3>
+        <div class="scene-grid">
+          <button class="scene-tile" type="button" aria-label="HM3D reconstruction 1" aria-pressed="false">
+            <video autoplay loop muted playsinline preload="none" width="800" height="704" aria-hidden="true"
+              poster="static/replays/hm824.jpg" data-src="static/replays/hm824.mp4"
+              data-framing="[[1.802,0.368,0.111],[1.725,0.333,0.094],[1.538,0.26,0.066],[1.411,0.201,0.042],[1.371,0.164,0.038],[1.243,0.123,0.047],[1.227,0.105,0.058],[1.206,0.089,0.064],[1.173,0.064,0.057],[1.126,0.035,0.039],[1.092,0.019,0.022],[1.0,0.0,0.0]]"></video>
+          </button>
+          <button class="scene-tile" type="button" aria-label="HM3D reconstruction 2" aria-pressed="false">
+            <video autoplay loop muted playsinline preload="none" width="800" height="704" aria-hidden="true"
+              poster="static/replays/hm829.jpg" data-src="static/replays/hm829.mp4"
+              data-framing="[[1.281,0.104,-0.159],[1.249,0.091,-0.144],[1.189,0.061,-0.105],[1.067,0.011,-0.023],[1.0,0.0,0.0]]"></video>
+          </button>
+          <button class="scene-tile" type="button" aria-label="HM3D reconstruction 3" aria-pressed="false">
+            <video autoplay loop muted playsinline preload="none" width="800" height="704" aria-hidden="true"
+              poster="static/replays/hm896.jpg" data-src="static/replays/hm896.mp4"
+              data-framing="[[1.539,0.32,-0.155],[1.426,0.187,-0.114],[1.216,0.119,-0.045],[1.091,0.021,-0.011],[1.0,0.0,0.0]]"></video>
+          </button>
+          <button class="scene-tile" type="button" aria-label="HM3D reconstruction 4" aria-pressed="false">
+            <video autoplay loop muted playsinline preload="none" width="800" height="704" aria-hidden="true"
+              poster="static/replays/hm898.jpg" data-src="static/replays/hm898.mp4"
+              data-framing="[[1.849,-0.465,0.03],[1.787,-0.449,0.028],[1.726,-0.416,0.039],[1.666,-0.353,0.06],[1.548,-0.257,0.068],[1.315,-0.149,0.056],[1.0,0.0,0.0]]"></video>
+          </button>
+        </div>
+      </div>
+    </div>
+  </details>
+</section>
 <section id="results" class="results" aria-labelledby="results-title">
 <h2 id="results-title">Results</h2>
 <div class="result-panel" id="result-benchmark">
@@ -739,35 +810,6 @@ if (sceneAnchor && document.getElementById(sceneAnchor[1])) {
 </div>
 </section>
 
-<section class="results scene-replays" id="replays" aria-label="Reconstruction replays">
-  <div class="replay-row">
-    <h3>HSSD</h3>
-    <div class="replay-grid">
-      <video autoplay muted loop playsinline preload="none" width="800" height="704"
-        poster="static/replays/hs102816615.jpg" data-src="static/replays/hs102816615.mp4" aria-label="HSSD reconstruction"></video>
-      <video autoplay muted loop playsinline preload="none" width="800" height="704"
-        poster="static/replays/hs103997643_171030747.jpg" data-src="static/replays/hs103997643_171030747.mp4" aria-label="HSSD reconstruction"></video>
-      <video autoplay muted loop playsinline preload="none" width="800" height="704"
-        poster="static/replays/hs103997895_171031182.jpg" data-src="static/replays/hs103997895_171031182.mp4" aria-label="HSSD reconstruction"></video>
-      <video autoplay muted loop playsinline preload="none" width="800" height="704"
-        poster="static/replays/hs102816852.jpg" data-src="static/replays/hs102816852.mp4" aria-label="HSSD reconstruction"></video>
-    </div>
-  </div>
-  <div class="replay-row">
-    <h3>HM3D</h3>
-    <div class="replay-grid">
-      <video autoplay muted loop playsinline preload="none" width="800" height="704"
-        poster="static/replays/hm824.jpg" data-src="static/replays/hm824.mp4" aria-label="HM3D reconstruction"></video>
-      <video autoplay muted loop playsinline preload="none" width="800" height="704"
-        poster="static/replays/hm829.jpg" data-src="static/replays/hm829.mp4" aria-label="HM3D reconstruction"></video>
-      <video autoplay muted loop playsinline preload="none" width="800" height="704"
-        poster="static/replays/hm896.jpg" data-src="static/replays/hm896.mp4" aria-label="HM3D reconstruction"></video>
-      <video autoplay muted loop playsinline preload="none" width="800" height="704"
-        poster="static/replays/hm898.jpg" data-src="static/replays/hm898.mp4" aria-label="HM3D reconstruction"></video>
-    </div>
-  </div>
-</section>
-
 </main>
 <footer class="dataset-credits">Scene visualizations are derived from the <a href="https://huggingface.co/datasets/hssd/hssd-hab">Habitat Synthetic Scenes Dataset</a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>) and the <a href="https://github.com/matterport/habitat-matterport-3dresearch">Habitat-Matterport 3D Research Dataset</a> (<a href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">Matterport academic use terms</a>).</footer>
 <script defer src="js/hero-cutout.js?v=display-sized-1"></script>
@@ -775,7 +817,7 @@ if (sceneAnchor && document.getElementById(sceneAnchor[1])) {
 <script type="module" src="js/paper-checkpoints.js"></script>
 <script type="module" src="js/figure-detail.js"></script>
 <script src="js/contents.js?v=scroll-play"></script>
-<script src="js/replays.js?v=clean"></script>
+<script src="js/replays.js?v=scenes-1"></script>
 
 </body>
 </html>
