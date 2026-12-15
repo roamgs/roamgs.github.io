@@ -255,6 +255,7 @@ summary:hover {color: var(--ink)}
 <link rel="stylesheet" href="css/gallery-glass.css?v=wordmark-edge">
 <link rel="stylesheet" href="css/results.css?v=stacked-centered">
 <link rel="stylesheet" href="css/theme.css?v=frame-cutout">
+<link rel="stylesheet" href="css/replays.css">
 </head>
 <body>
 
@@ -339,6 +340,7 @@ summary:hover {color: var(--ink)}
       <li><a href="#abstract">Abstract</a></li>
       <li><a href="#overview">Overview</a></li>
       <li><a href="#results">Results</a></li>
+      <li><a href="#replays">Replays</a></li>
     </ul>
 </nav>
 <section id="comparison" class="demos" aria-labelledby="compare-title">
@@ -737,6 +739,79 @@ if (sceneAnchor && document.getElementById(sceneAnchor[1])) {
 </div>
 </section>
 
+<section class="results scene-replays" id="replays" aria-labelledby="replays-heading">
+  <h2 id="replays-heading">Reconstruction Replays</h2>
+  <p class="replay-lead">Follow the camera through eight homes, one RGB-D capture at a time.</p>
+  <div class="replay-controls" hidden>
+    <button type="button" id="replay-toggle">Play all</button>
+    <input type="range" min="1" max="300" value="300" aria-label="RGB-D capture number">
+    <output>300 / 300</output>
+  </div>
+  <div class="replay-row" data-dataset="HSSD">
+    <h3>HSSD</h3>
+    <div class="replay-grid">
+      <a class="replay-tile" href="static/replays/hs102816615.mp4" aria-label="Watch HSSD 102816615" data-coverage="34.7524828,56.0465421,68.5085705,71.5629278,77.1006375,90.8047513,94.1116159,94.7158883,94.8375063,94.8950431,95.3359766,95.6127530">
+        <span class="replay-name"><span>102816615</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+        <video width="800" height="704" muted playsinline loop preload="none" poster="static/replays/hs102816615.jpg" aria-hidden="true"></video>
+        <span class="replay-score"><span>Cov10 <b>95.61%</b></span><span>Δ +0.28 pp</span></span>
+      </a>
+      <a class="replay-tile" href="static/replays/hs103997643_171030747.mp4" aria-label="Watch HSSD 103997643_171030747" data-coverage="48.1152219,72.1580807,87.9253853,91.5217982,94.7882294,94.8390854,94.6616716,94.8305447,94.9221631,94.7940526,94.9803952,95.0234869">
+        <span class="replay-name"><span>103997643_<wbr>171030747</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+        <video width="800" height="704" muted playsinline loop preload="none" poster="static/replays/hs103997643_171030747.jpg" aria-hidden="true"></video>
+        <span class="replay-score"><span>Cov10 <b>95.02%</b></span><span>Δ +0.04 pp</span></span>
+      </a>
+      <a class="replay-tile" href="static/replays/hs103997895_171031182.mp4" aria-label="Watch HSSD 103997895_171031182" data-coverage="29.3897731,62.3815019,77.1808629,91.5658623,94.4278178,95.5648207,95.7310154,96.5832050,96.9085222,97.0403207,97.3466718,97.3424928">
+        <span class="replay-name"><span>103997895_<wbr>171031182</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+        <video width="800" height="704" muted playsinline loop preload="none" poster="static/replays/hs103997895_171031182.jpg" aria-hidden="true"></video>
+        <span class="replay-score"><span>Cov10 <b>97.34%</b></span><span>Δ -0.004 pp</span></span>
+      </a>
+      <a class="replay-tile" href="static/replays/hs102816852.mp4" aria-label="Watch HSSD 102816852" data-coverage="45.2954018,82.7598972,86.8024923,90.1299789,93.8594761,95.1776009,95.9753950,96.4874225,97.2765675,97.4709995,97.2886762,97.6491712">
+        <span class="replay-name"><span>102816852</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+        <video width="800" height="704" muted playsinline loop preload="none" poster="static/replays/hs102816852.jpg" aria-hidden="true"></video>
+        <span class="replay-score"><span>Cov10 <b>97.65%</b></span><span>Δ +0.36 pp</span></span>
+      </a>
+    </div>
+  </div>
+  <div class="replay-row" data-dataset="HM3D">
+    <h3>HM3D</h3>
+    <div class="replay-grid">
+      <a class="replay-tile" href="static/replays/hm824.mp4" aria-label="Watch HM3D 00824" data-coverage="36.1350176,58.3583455,74.4038008,86.3483299,91.1176027,92.0206090,93.4314559,93.7919522,93.8953180,93.9659406,95.1430910,96.2656694">
+        <span class="replay-name"><span>00824</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+        <video width="800" height="704" muted playsinline loop preload="none" poster="static/replays/hm824.jpg" aria-hidden="true"></video>
+        <span class="replay-score"><span>Cov10 <b>96.27%</b></span><span>Δ +1.12 pp</span></span>
+      </a>
+      <a class="replay-tile" href="static/replays/hm829.mp4" aria-label="Watch HM3D 00829" data-coverage="53.8542315,78.3168694,88.4540327,94.0859965,95.8377087,96.5769592,96.6341105,96.6466559,96.5955450,96.5374643,96.3636871,96.2730812">
+        <span class="replay-name"><span>00829</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+        <video width="800" height="704" muted playsinline loop preload="none" poster="static/replays/hm829.jpg" aria-hidden="true"></video>
+        <span class="replay-score"><span>Cov10 <b>96.27%</b></span><span>Δ -0.09 pp</span></span>
+      </a>
+      <a class="replay-tile" href="static/replays/hm896.mp4" aria-label="Watch HM3D 00896" data-coverage="48.2577754,86.3423711,93.1000743,93.6074768,93.7881955,94.2993408,94.4105523,94.5212291,94.5153477,94.4795248,94.3469264,94.3576199">
+        <span class="replay-name"><span>00896</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+        <video width="800" height="704" muted playsinline loop preload="none" poster="static/replays/hm896.jpg" aria-hidden="true"></video>
+        <span class="replay-score"><span>Cov10 <b>94.36%</b></span><span>Δ +0.01 pp</span></span>
+      </a>
+      <a class="replay-tile" href="static/replays/hm898.mp4" aria-label="Watch HM3D 00898" data-coverage="26.3388744,72.1593879,85.9175041,93.3938627,93.7829027,94.0571706,93.9580246,94.1530835,94.2112779,98.9977638,99.1982111,99.1858178">
+        <span class="replay-name"><span>00898</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5M3 12v5h5m4 0h5v-5"/></svg></span>
+        <video width="800" height="704" muted playsinline loop preload="none" poster="static/replays/hm898.jpg" aria-hidden="true"></video>
+        <span class="replay-score"><span>Cov10 <b>99.19%</b></span><span>Δ -0.01 pp</span></span>
+      </a>
+    </div>
+  </div>
+  <p class="replay-note">Select a scene to enlarge it. The trail shows the last 6 m of travel. Every 25 captures, Cov10 measures the share of a fixed reference surface reconstructed within 10 cm. Δ gives the change in percentage points since the previous measurement.</p>
+  <details>
+    <summary>How these replays were made</summary>
+    <p>These examples use the room-route planner with 300 captures and seed 23. Between saved maps, the replay inserts new observations without repeating optimization. Each home has its own offline reference built from 6,400 depth views on the starting floor. The measurements above describe these examples only.</p>
+  </details>
+  <dialog aria-labelledby="replay-title" id="replay-dialog">
+    <div class="replay-top">
+      <h3 id="replay-title"></h3>
+      <button type="button" aria-label="Close replay" autofocus>×</button>
+    </div>
+    <video muted controls playsinline loop preload="none"></video>
+    <div class="replay-reading"><span></span><span></span></div>
+  </dialog>
+</section>
+
 </main>
 <footer class="dataset-credits">Scene visualizations are derived from the <a href="https://huggingface.co/datasets/hssd/hssd-hab">Habitat Synthetic Scenes Dataset</a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>) and the <a href="https://github.com/matterport/habitat-matterport-3dresearch">Habitat-Matterport 3D Research Dataset</a> (<a href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">Matterport academic use terms</a>).</footer>
 <script defer src="js/hero-cutout.js?v=display-sized-1"></script>
@@ -744,6 +819,7 @@ if (sceneAnchor && document.getElementById(sceneAnchor[1])) {
 <script type="module" src="js/paper-checkpoints.js"></script>
 <script type="module" src="js/figure-detail.js"></script>
 <script src="js/contents.js?v=scroll-play"></script>
+<script src="js/replays.js"></script>
 
 </body>
 </html>
