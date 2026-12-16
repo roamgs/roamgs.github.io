@@ -8,8 +8,7 @@
   const galleryReady = new Promise(resolve => {
     document.addEventListener('gallery-ready', resolve, {once: true});
   });
-  // A directly opened HTML file cannot import modules from the local filesystem.
-  const assetBase = location.protocol === 'file:' ? 'https://roamgs.github.io/' : document.baseURI;
+  const assetBase = document.baseURI;
   const explorerURL = new URL('js/scene-explorer.js?v=progressive-orbit-2', assetBase);
   let controls, attempts = 0, pendingButton;
   function loadControls() {
@@ -254,11 +253,15 @@ summary:hover {color: var(--ink)}
 <link rel="stylesheet" href="css/results.css?v=stacked-centered">
 <link rel="stylesheet" href="css/theme.css?v=frame-cutout">
 <link rel="stylesheet" href="css/replays.css?v=scenes-2">
+<link rel="stylesheet" href="css/studio.css?v=4">
+<meta name="description" content="ROAM-GS couples persistent goals and selective views for training-free active multi-room reconstruction. Explore the 3D scenes, paper and results.">
 </head>
 <body>
 
-<header class="mast">
-    <a class="signature" href="#project" aria-label="ROAM-GS home"><svg class="orbit" viewBox="0 0 72 50" aria-hidden="true" focusable="false">
+<a class="skip-link" href="#comparison">Skip to comparisons</a>
+<header class="topbar" id="topbar">
+  <div class="topbar-inner">
+    <a class="identity" href="#home" aria-label="ROAM-GS home"><svg class="orbit" viewBox="0 0 72 50" aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id="orbit-color" gradientUnits="userSpaceOnUse" x1="6" y1="18" x2="66" y2="33">
         <stop stop-color="#512675"/><stop offset=".55" stop-color="#9d2b84"/><stop offset="1" stop-color="#be495b"/>
@@ -271,81 +274,135 @@ summary:hover {color: var(--ink)}
         <circle cx="36" cy="25" r="5.3" fill="url(#orbit-color)"/>
       </g>
     </svg><span>ROAM-GS</span></a>
-</header>
-<main>
-<section id="home" class="cinema" aria-labelledby="project">
-  <button class="theme-switch" type="button" aria-label="Dark appearance" aria-pressed="true">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
-  </button>
-  <div class="cinema-title">
-    <h1 id="project"><svg class="orbit title-orbit" viewBox="0 0 72 50" aria-hidden="true" focusable="false">
-      <defs>
-        <ellipse id="title-orbit-track" cx="36" cy="25" rx="33" ry="10" pathLength="100"/>
-        <radialGradient id="orbit-core" cx="32%" cy="28%" r="75%">
-          <stop stop-color="#fff1fa"/><stop offset=".48" stop-color="#d69cda"/><stop offset="1" stop-color="#925997"/>
-        </radialGradient>
-      </defs>
-      <g fill="none" stroke="url(#orbit-color)" stroke-width="6.8">
-        <g class="orbit-ring" transform="rotate(-31 36 25)">
-          <use href="#title-orbit-track"/>
-          <use href="#title-orbit-track" class="orbit-glint"/>
-        </g>
-        <g class="orbit-ring orbit-ring-back" transform="rotate(31 36 25)">
-          <use href="#title-orbit-track"/>
-          <use href="#title-orbit-track" class="orbit-glint orbit-glint-return"/>
-        </g>
-      </g>
-      <circle cx="36" cy="25" r="5.3" fill="url(#orbit-core)"/>
-    </svg><span>ROAM-GS<span class="wordmark-tint" aria-hidden="true">ROAM-GS</span></span></h1>
-    <h2 class="paper-title"><strong>Go Far, Look Less</strong><span>Active Multi-Room Reconstruction with Persistent Goals and Selective Views</span></h2>
-    <p class="authors" aria-label="Authors">
-      <span>Jiawei Jiang<sup>1</sup>,</span> <span>Haonan Zhou<sup>1</sup>,</span>
-      <span>Wendi Hu<sup>1</sup>,</span> <span>Jiabei Hu<sup>1</sup>,</span><br class="byline-break">
-      <span>Yina Xiang<sup>1</sup>,</span> <span>Kaiyue Zhou<sup>2,*</sup>,</span>
-      <span><a href="https://cvnext.github.io/">Gaoang Wang</a><sup>1,*</sup></span>
-    </p>
-    <p class="affiliations"><span><sup>1</sup> Zhejiang University</span> <span><sup>2</sup> Chengdu Minto Tech</span><br>* Corresponding authors</p>
-    <div class="actions">
-      <a class="paper-link" href="#comparison">
-        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>
-        <span class="action-long">Watch comparisons</span><span class="action-short">Videos</span>
-      </a>
-      <a href="https://arxiv.org/abs/2611.30802" aria-label="Paper on arXiv">
-        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2H6a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M13 2v6h6M8 12h8m-8 4h6"/></svg>
-        Paper
-      </a>
-      <a class="code-link" href="https://github.com/JiaweiJiang-source/ROAM-GS" target="_blank" rel="noopener noreferrer"
-         title="Private GitHub repository · Access required" aria-label="Code on GitHub (private repository, access required)">
-        <svg class="ui-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
-        <span>Code</span>
-        <span class="code-badge">Private</span>
-      </a>
+    <nav id="chapters" aria-label="Page sections">
+      <a href="#comparison">Videos</a>
+      <a href="#abstract">Abstract</a>
+      <a href="#overview">Overview</a>
+      <a href="#scenes">Additional Videos</a>
+      <a href="#results">Results</a>
+    </nav>
+    <div class="utilities">
+      <a class="cite-link" href="#citation"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M4 5h6v7q0 5-6 7v-3q3-1 3-4H4zM14 5h6v7q0 5-6 7v-3q3-1 3-4h-3z"/></svg>Cite</a>
+      <button class="theme-switch" type="button" aria-label="Dark appearance" aria-pressed="true">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 1.8v2.3m0 15.8v2.3M1.8 12h2.3m15.8 0h2.3M4.7 4.7l1.6 1.6m11.4 11.4 1.6 1.6M19.3 4.7l-1.6 1.6M6.3 17.7l-1.6 1.6"/></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M20.8 14.4A9.4 9.4 0 0 1 9.6 3.2a9 9 0 1 0 11.2 11.2Z"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-label="Page sections" aria-controls="chapters" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 7.5h18M3 16.5h18"/></svg><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
     </div>
   </div>
-  <figure class="hero-scene">
-    <video id="cinema-film" class="room" src="media/hero.mp4?v=native30" poster="media/hero-cutout.webp?v=fast" muted loop playsinline preload="none" aria-label="ROAM-GS incremental Gaussian reconstruction of HM3D 00848"></video>
+  <span class="reading-progress" aria-hidden="true"></span>
+</header>
+<main>
+<section id="home" class="intro" aria-labelledby="project">
+  <canvas class="cloud" aria-hidden="true"></canvas>
+  <div class="intro-inner">
+    <div class="byline">
+      <h1 id="project" aria-label="ROAM-GS"><span class="sr-only">ROAM-GS</span>
+<svg class="roam-lettering" viewBox="0 0 733 122" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="roam-ink" gradientUnits="userSpaceOnUse" x1="0" y1="48" x2="712" y2="63">
+      <stop stop-color="var(--type-1)"/>
+      <stop offset=".32" stop-color="var(--type-2)"/>
+      <stop offset=".69" stop-color="var(--type-3)"/>
+      <stop offset="1" stop-color="var(--type-4)"/>
+    </linearGradient>
+    <linearGradient id="roam-trace" gradientUnits="userSpaceOnUse" x1="82" y1="90" x2="232" y2="6">
+      <stop stop-color="var(--trace-end)"/>
+      <stop offset=".55" stop-color="var(--trace-light)"/>
+      <stop offset="1" stop-color="var(--trace-end)"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(17 8) skewX(-8) scale(1 1.05)">
+    <g fill="url(#roam-ink)" fill-rule="evenodd">
+      <path d="M0 100V9L10 0H57C82 0 96 11 96 32C96 48 87 59 71 63L95 100H66L42 66H25V100ZM25 20V46H54C65 46 71 42 71 33S65 20 54 20Z"/>
+      <path d="M156-2C190-2 210 18 210 50S190 102 156 102S102 82 102 50S122-2 156-2ZM156 19C138 19 128 31 128 50S138 81 156 81S184 69 184 50S174 19 156 19Z"/>
+      <path d="M203 100L244 9Q248 0 259 0H275L319 100H292L284 81H241L233 100ZM249 61H276L262.5 27Z"/>
+      <path d="M324 100V0H349L384 51L419 0H444V100H419V40L386 87H381L349 40V100Z"/>
+      <path d="M459 45H498L492 64H453Z"/>
+      <path d="M607 17L590 32C583 25 574 19 561 19C543 19 531 31 531 50C531 69 543 81 563 81C572 81 580 79 585 76V63H556L563 44H609V87C597 96 581 102 562 102C528 102 505 81 505 50C505 19 528-2 561-2C581-2 597 5 607 17Z"/>
+      <path d="M616 85L631 68C640 76 652 82 669 82C683 82 690 78 690 72C690 64 680 63 662 60C634 56 620 49 620 30C620 10 638-2 666-2C685-2 701 3 714 13L700 30C689 23 678 18 665 18C653 18 645 22 645 28C645 34 653 36 676 40C700 44 715 51 715 70C715 90 697 102 668 102C646 102 628 96 616 85Z"/>
+    </g>
+    <g transform="rotate(-31 156 50)" fill="url(#roam-trace)">
+      <path d="M103 39Q85 43 85 50C85 61 118 66 156 66C199 66 230 60 230 50Q230 43 209 39L209 42Q225 46 225 50C225 56 195 59 156 59C118 59 90 56 90 50Q90 46 104 42Z" stroke="var(--cover)" stroke-width="1.35"/>
+    </g>
+    <path class="waypoint" fill="var(--spark)" d="M215 -1C216 10 218 12 229 13C218 14 216 17 215 28C214 17 211 14 200 13C211 12 214 10 215 -1Z"/>
+  </g>
+</svg>
+      </h1>
+      <h2 class="headline"><strong>Go Far, Look Less</strong><span>Active Multi-Room Reconstruction with Persistent Goals and Selective Views</span></h2>
+    <p class="author-list" aria-label="Authors">
+      <span>Jiawei Jiang<sup>1</sup></span> <span>Haonan Zhou<sup>1</sup></span>
+      <span>Wendi Hu<sup>1</sup></span> <span>Jiabei Hu<sup>1</sup></span><br class="byline-break">
+      <span>Yina Xiang<sup>1</sup></span> <span>Kaiyue Zhou<sup>2,*</sup></span>
+      <span><a href="https://cvnext.github.io/">Gaoang Wang</a><sup>1,*</sup></span>
+    </p>
+    <p class="institutes"><span><sup>1</sup> Zhejiang University</span> <span><sup>2</sup> Chengdu Minto Tech</span><small>* Corresponding authors</small></p>
+    <div class="hero-links">
+      <a class="watch-link" href="#comparison">
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon" fill="currentColor" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M6.8 4.7a1 1 0 0 1 1.5-.85L20 11.1a1.04 1.04 0 0 1 0 1.8L8.3 20.15a1 1 0 0 1-1.5-.85z"/></svg>
+        <span class="watch-long">Watch comparisons</span><span class="watch-short">Videos</span>
+      </a>
+      <a href="https://arxiv.org/abs/2611.30802" target="_blank" rel="noopener noreferrer" aria-label="Paper on arXiv">
+        <svg class="line-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 2H6a1 1 0 0 0-1 1v18a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M13 2v6h6M8 12h8m-8 4h6"/></svg>
+        Paper
+      </a>
+      <span class="code-link">
+        <svg class="line-icon" aria-hidden="true" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+        <span>Code</span>
+        <span class="code-badge">Coming soon</span>
+      </span>
+    </div>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 0 720 600" class="orbits" aria-hidden="true" fill="none">
+        <defs>
+          <linearGradient id="tracks" x1="0" x2="1" y1="0" y2=".27">
+            <stop stop-color="#af98ff"/><stop offset=".5" stop-color="#c4aaff"/><stop offset="1" stop-color="#ff9acb"/>
+          </linearGradient>
+        </defs>
+        <g stroke="url(#tracks)" transform="rotate(-16,360,320)">
+          <ellipse cx="360" cy="320" rx="357" ry="160" stroke-opacity=".42"/>
+          <ellipse cx="360" cy="320" rx="386" ry="182" stroke-opacity=".32" stroke-dasharray="2 7"/>
+          <path d="M3 320a357 160 0 0 0 357 160" stroke-width="2" stroke-dasharray="3 497" pathLength="500" class="route-speck"/>
+          <g fill="currentColor" stroke="none">
+            <circle cx="32.4" cy="383.6" r="2.7"/>
+            <circle cx="32.4" cy="383.6" r="6.8" opacity=".16"/>
+            <circle cx="694" cy="263.5" r="2.6"/>
+            <circle cx="694" cy="263.5" r="6.8" opacity=".17"/>
+          </g>
+        </g>
+        <ellipse cx="360" cy="306" rx="341" ry="180" transform="rotate(24,360,306)" stroke="url(#tracks)" stroke-opacity=".21"/>
+      </svg>
+      <figure class="hero-scene">
+    <video id="cinema-film" class="room" tabindex="0" aria-keyshortcuts="Space" src="media/hero.mp4?v=native30" poster="media/hero-cutout.webp?v=fast" muted loop playsinline preload="none" aria-label="ROAM-GS incremental Gaussian reconstruction of HM3D 00848"></video>
     <canvas class="room-cutout" aria-hidden="true"></canvas>
   </figure>
-  <div class="scroll-glass" aria-hidden="true"></div>
-  <div class="transport">
-    <a class="explore-link" href="#comparison" aria-label="Explore video comparisons"><span>Explore</span><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
+
+
+    </div>
   </div>
+  <a href="#comparison" class="scroll-down" aria-label="Scroll to video comparisons"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
 </section>
-<div class="home-blend" aria-hidden="true"></div>
-<nav class="contents" aria-label="Table of contents">
-    <p class="contents-title"><svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14m0-11h11M8 16h8"/><circle cx="8" cy="8" r="1.6"/><circle cx="8" cy="16" r="1.6"/></svg> Contents</p>
-    <ul>
-      <li><a href="#home">Home</a></li>
-      <li><a href="#comparison">Videos</a></li>
-      <li><a href="#abstract">Abstract</a></li>
-      <li><a href="#overview">Overview</a></li>
-      <li><a href="#scenes" aria-label="Additional Videos"><span>More videos</span><span>Scenes</span></a></li>
-      <li><a href="#results">Results</a></li>
-    </ul>
-</nav>
+<div class="glass-horizon" aria-hidden="true">
+  <div class="frost"><div class="prism-light"></div>
+    <svg class="rim" viewBox="0 0 1440 56" preserveAspectRatio="none" focusable="false">
+      <defs>
+        <linearGradient id="edge-ink">
+          <stop stop-color="#baa7ff" stop-opacity=".12"/>
+          <stop offset=".22" stop-color="#e3dafd" stop-opacity=".86"/>
+          <stop offset=".41" stop-color="#fbd6f9" stop-opacity=".26"/>
+          <stop offset=".68" stop-color="#dcd8ff" stop-opacity=".86"/>
+          <stop offset=".86" stop-color="#ffbfde" stop-opacity=".9"/>
+          <stop offset="1" stop-color="#e5dafa" stop-opacity=".18"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 25 C230 12 361 34 626 25 S1027 10 1440 26" fill="none" stroke="url(#edge-ink)" stroke-width="1" vector-effect="non-scaling-stroke"/>
+    </svg>
+  </div>
+</div>
 <section id="comparison" class="demos" aria-labelledby="compare-title">
  <div class="gallery-inner">
-  <header class="section-head"><h2 id="compare-title">Video Comparisons</h2></header>
+  <header class="section-head"><div class="section-name"><span class="section-no" aria-hidden="true">01</span><h2 id="compare-title">Video Comparisons</h2></div><div class="segmented" aria-label="Video dataset" role="group" data-controls="dataset"><button type="button" aria-pressed="true" data-key="all">All</button><button type="button" aria-pressed="false" data-key="hssd">HSSD</button><button type="button" aria-pressed="false" data-key="hm3d">HM3D</button></div></header>
   <noscript><p>Enable JavaScript to use Explore 3D.</p></noscript>
   <h3 class="dataset">HSSD</h3>
   <div class="films">
@@ -631,7 +688,19 @@ if (sceneAnchor && document.getElementById(sceneAnchor[1])) {
 <script>document.dispatchEvent(new Event('gallery-ready'));</script>
 <section class="paper-overview" id="abstract" aria-labelledby="abstract-title">
   <div class="abstract-layout">
-    <h2 id="abstract-title">Abstract</h2>
+    <div class="abstract-aside"><div class="section-name"><span class="section-no" aria-hidden="true">02</span><h2 id="abstract-title">Abstract</h2></div>
+      <figure class="coverage">
+        <figcaption>Mean surface coverage</figcaption>
+        <div class="interval" style="--low:74%;--high:93%">
+          <div><span>HSSD</span><span>74% <svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> <b>93%</b></span></div>
+          <div class="track" aria-hidden="true"><i></i></div>
+        </div>
+        <div class="interval" style="--low:47%;--high:96%">
+          <div><span>HM3D</span><span>47% <svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M3 12h18m-7-7 7 7-7 7"/></svg> <b>96%</b></span></div>
+          <div class="track" aria-hidden="true"><i></i></div>
+        </div>
+      </figure>
+    </div>
     <div class="abstract-copy">
       <p>Active 3D reconstruction aims to allocate a sparse view budget to recover complete geometry and high-fidelity renderings. However, existing methods degrade sharply in multi-room homes: myopic next-best-view scoring gives transit no credit for distant rooms and over-polishes irreducible nearby residuals, whereas dense mappers reach far rooms only by streaming thousands of frames.</p>
       <p>We propose <strong class="method-name">ROAM-GS</strong>, a training-free active multi-room reconstruction framework that couples persistent goals with selective views: each decision selects a goal and a variable-horizon prefix toward it, capturing only at its endpoint. A Surface Reconstruction Memory scores poses by projecting post-update defects and viewing directions. Persistent goals credit transit with their remaining value and are released once arrivals stop measurably improving them.</p>
@@ -641,7 +710,7 @@ if (sceneAnchor && document.getElementById(sceneAnchor[1])) {
 </section>
 <section class="pipeline-section" id="overview" aria-labelledby="pipeline-title">
   <header class="pipeline-heading" id="pipeline">
-    <h2 id="pipeline-title">Overview</h2>
+    <div class="section-name"><span class="section-no" aria-hidden="true">03</span><h2 id="pipeline-title">Overview</h2></div><a class="diagram-link" href="figures/pipeline.pdf?v=1637" target="_blank" rel="noopener">Open PDF <svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
   </header>
   <figure>
     <a href="figures/pipeline.pdf?v=1637" aria-label="Open the full-size ROAM-GS pipeline diagram">
@@ -738,9 +807,9 @@ if (sceneAnchor && document.getElementById(sceneAnchor[1])) {
   </details>
 </section>
 <section id="results" class="results" aria-labelledby="results-title">
-<h2 id="results-title">Results</h2>
+<div class="results-top"><div class="section-name"><span class="section-no" aria-hidden="true">04</span><h2 id="results-title">Results</h2></div><nav aria-label="Results" class="jump-links"><a href="#result-benchmark">Benchmarks</a><a href="#result-progression">Curves</a><a href="#result-geometry">Geometry</a><a href="#result-views">Novel views</a></nav></div>
 <div class="result-panel" id="result-benchmark">
-  <div class="benchmark-heading"><h3>Multi-room reconstruction</h3></div>
+  <div class="benchmark-heading"><h3>Multi-room reconstruction</h3><div class="segmented" aria-label="Home size" role="group" data-controls="homes"><button type="button" aria-pressed="true" data-key="all">All</button><button type="button" aria-pressed="false" data-key="small">Small</button><button type="button" aria-pressed="false" data-key="medium">Medium</button><button type="button" aria-pressed="false" data-key="large">Large</button></div></div>
 
 <div class="table-scroll" tabindex="0" role="region" aria-label="Multi-room benchmark, scroll horizontally to see all room sizes">
 <table class="benchmark">
@@ -826,14 +895,31 @@ if (sceneAnchor && document.getElementById(sceneAnchor[1])) {
 </div>
 </section>
 
+<section id="citation" aria-labelledby="citation-title">
+  <header><div class="section-name"><span class="section-no" aria-hidden="true">05</span><h2 id="citation-title">Citation</h2></div>
+  <button class="copy-bib" type="button" aria-label="Copy BibTeX"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><rect x="8" y="8" rx="2" width="13" height="13"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/></svg><span role="status">Copy BibTeX</span></button>
+  </header>
+  <pre tabindex="0"><code>@misc{jiang2026farlooklessactive,
+  title         = {Go Far, Look Less: Active Multi-Room Reconstruction with Persistent Goals and Selective Views},
+  author        = {Jiawei Jiang and Haonan Zhou and Wendi Hu and Jiabei Hu and Yina Xiang and Kaiyue Zhou and Gaoang Wang},
+  year          = {2026},
+  eprint        = {2611.30802},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CV},
+  url           = {https://arxiv.org/abs/2611.30802}
+}</code></pre>
+</section>
 </main>
-<footer class="dataset-credits">Scene visualizations are derived from the <a href="https://huggingface.co/datasets/hssd/hssd-hab">Habitat Synthetic Scenes Dataset</a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>) and the <a href="https://github.com/matterport/habitat-matterport-3dresearch">Habitat-Matterport 3D Research Dataset</a> (<a href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">Matterport academic use terms</a>).</footer>
+<footer class="endnotes">
+  <p class="dataset-credits">Scene visualizations are derived from the <a href="https://huggingface.co/datasets/hssd/hssd-hab">Habitat Synthetic Scenes Dataset</a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>) and the <a href="https://github.com/matterport/habitat-matterport-3dresearch">Habitat-Matterport 3D Research Dataset</a> (<a href="https://matterport.com/legal/matterport-end-user-license-agreement-academic-use-model-data">Matterport academic use terms</a>).</p>
+  <a class="to-top" href="#home" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a>
+</footer>
 <script defer src="js/hero-cutout.js?v=display-sized-1"></script>
 <script src="js/gallery-glass.js?v=static-controls-1"></script>
 <script type="module" src="js/paper-checkpoints.js"></script>
-<script type="module" src="js/figure-detail.js"></script>
-<script src="js/contents.js?v=scroll-play"></script>
-<script src="js/replays.js?v=scenes-1"></script>
+<script type="module" src="js/figure-detail.js?v=2"></script>
+<script src="js/studio.js?v=3"></script>
+<script src="js/replays.js?v=scenes-2"></script>
 
 </body>
 </html>

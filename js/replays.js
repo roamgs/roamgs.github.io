@@ -15,7 +15,7 @@
     if (location.hash === '#replays') section.scrollIntoView({block:'start'});
   }
   addEventListener('hashchange', revealFromLink);
-  document.querySelector('.contents a[href="#scenes"]').addEventListener('click', () => {
+  document.querySelector('#chapters a[href="#scenes"]').addEventListener('click', () => {
     gallery.open = true;
   });
   revealFromLink();

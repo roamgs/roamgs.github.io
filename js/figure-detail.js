@@ -63,6 +63,8 @@ for (const frame of document.querySelectorAll('.detail-surface')) {
   function open(x, y) {
     if (active !== state) closeLens();
     active = state;
+    state.openAtX = window.scrollX;
+    state.openAtY = window.scrollY;
     state.point = { x:clamp(x, 0, 1), y:clamp(y, 0, 1) };
     if (!detail.src) detail.src = frame.dataset.detail;
     paint();
@@ -94,6 +96,9 @@ for (const frame of document.querySelectorAll('.detail-surface')) {
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLens(); });
 document.addEventListener('pointerdown', e => { if (!e.target.closest('.detail-surface')) closeLens(); });
-window.addEventListener('scroll', closeLens, { passive:true });
+// Ignore a queued scroll event if the lens already sampled this exact viewport.
+window.addEventListener('scroll', () => {
+  if (active && (window.scrollX !== active.openAtX || window.scrollY !== active.openAtY)) closeLens();
+}, { passive:true });
 window.addEventListener('resize', closeLens);
 window.addEventListener('blur', closeLens);
