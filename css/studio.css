@@ -69,7 +69,7 @@ body {font:400 1rem/1.5 var(--sans);color:var(--tone);background:var(--paper)}
 .identity .orbit ellipse {transform-box:view-box;transform-origin:center;transition:transform .7s cubic-bezier(.17,.68,.37,1)}
 .identity:hover .orbit ellipse:first-child {transform:rotate(149deg)}
 .identity:hover .orbit ellipse:nth-child(2) {transform:rotate(211deg)}
-.topbar a,.hero-links a,.scroll-down,.to-top,.jump-links a,.diagram-link {text-decoration:none}
+.topbar a,.hero-links a,.scroll-down,.to-top,.jump-links a {text-decoration:none}
 #chapters {gap:clamp(1.2rem,2.4vw,2.35rem)}
 #chapters a {
   font-size:.913rem;line-height:1.4;letter-spacing:-.012em;font-weight:500;
@@ -376,14 +376,14 @@ main .section-name h2,#comparison .section-name h2 {
 #abstract .abstract-copy .result-claim {font-weight:570;color:#352b48}
 #abstract .abstract-copy .metric {font-size:1em;letter-spacing:0;font-weight:600}
 #abstract .abstract-copy .metric.outcome {color:#853b92;background:linear-gradient(transparent 78%,#ead9fa 78%)}
-.diagram-link,.copy-bib,.to-top {
+.copy-bib,.to-top {
   display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
   border-radius:3rem;padding:.65rem 1rem;background:#fff;color:#5f447b;
   font:500 .9rem/1.3 var(--sans);border:1px solid #dfd8ec;
 }
-.diagram-link:hover,.copy-bib:hover,.to-top:hover {border-color:#b19bcd;background:#f4eefc}
-#overview figure>a {border-radius:1.25rem;background:white}
-#overview figure>a img {
+.copy-bib:hover,.to-top:hover {border-color:#b19bcd;background:#f4eefc}
+#overview figure>img {
+  display:block;width:100%;height:auto;background:white;
   border-radius:1.25rem;padding:clamp(.5rem,1.5vw,1.55rem);border:1px solid var(--rule);
   box-shadow:0 14px 32px -20px #38275734;
 }
@@ -494,9 +494,9 @@ main>section#scenes.scene-gallery {padding:clamp(2rem,4.6vw,4.35rem) 0 var(--out
   .interval svg {width:.8rem}
   .coverage {padding:1.12rem;column-gap:1.1rem}
   .coverage figcaption {font-size:1rem}
-  .diagram-link,.copy-bib {font-size:.79rem;gap:.4rem;padding:.52rem .75rem}
-  #overview figure>a,#overview figure>a img {border-radius:.74rem}
-  #overview figure>a img {padding:.33rem}
+  .copy-bib {font-size:.79rem;gap:.4rem;padding:.52rem .75rem}
+  #overview figure>img {border-radius:.74rem}
+  #overview figure>img {padding:.33rem}
   #overview .method-overview {font-size:.98rem;margin-top:1.32rem;line-height:1.61}
   #scenes .scene-disclosure summary {min-height:5.8rem}
   #scenes .scene-caption {line-height:1.4}
@@ -521,7 +521,7 @@ main>section#scenes.scene-gallery {padding:clamp(2rem,4.6vw,4.35rem) 0 var(--out
 }
 @media(max-width:375px) {
   .coverage {grid-template-columns:1fr;row-gap:.9rem}
-  .copy-bib,.diagram-link {font-size:.72rem;padding:.54rem .57rem}
+  .copy-bib {font-size:.72rem;padding:.54rem .57rem}
   #results .segmented button {padding:.44rem .51rem;font-size:.76rem}
   .results-top .jump-links {gap:.5rem .77rem}
   .jump-links a {font-size:.74rem}
@@ -612,9 +612,9 @@ main>section#scenes.scene-gallery {padding:clamp(2rem,4.6vw,4.35rem) 0 var(--out
   .coverage figcaption {font-size:1.09rem;margin-bottom:1.2rem}
   .interval {font-size:.862rem}
   .interval+.interval {margin-top:1rem}
-  #overview figure>a img {padding:1rem;border-radius:1rem}
+  #overview figure>img {padding:1rem;border-radius:1rem}
   #overview .method-overview {font-size:1.055rem;max-width:91ch;margin-top:1.56rem;line-height:1.66}
-  .diagram-link,.copy-bib {padding:.56rem .96rem;font-size:.828rem}
+  .copy-bib {padding:.56rem .96rem;font-size:.828rem}
   main>section#scenes.scene-gallery {
     padding-top:3.25rem;scroll-margin-top:-2.05rem;
   }

@@ -253,7 +253,7 @@ summary:hover {color: var(--ink)}
 <link rel="stylesheet" href="css/results.css?v=stacked-centered">
 <link rel="stylesheet" href="css/theme.css?v=frame-cutout">
 <link rel="stylesheet" href="css/replays.css?v=scenes-2">
-<link rel="stylesheet" href="css/studio.css?v=4">
+<link rel="stylesheet" href="css/studio.css?v=5">
 <meta name="description" content="ROAM-GS couples persistent goals and selective views for training-free active multi-room reconstruction. Explore the 3D scenes, paper and results.">
 </head>
 <body>
@@ -710,12 +710,10 @@ if (sceneAnchor && document.getElementById(sceneAnchor[1])) {
 </section>
 <section class="pipeline-section" id="overview" aria-labelledby="pipeline-title">
   <header class="pipeline-heading" id="pipeline">
-    <div class="section-name"><span class="section-no" aria-hidden="true">03</span><h2 id="pipeline-title">Overview</h2></div><a class="diagram-link" href="figures/pipeline.pdf?v=1637" target="_blank" rel="noopener">Open PDF <svg aria-hidden="true" viewBox="0 0 24 24" class="line-icon" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+    <div class="section-name"><span class="section-no" aria-hidden="true">03</span><h2 id="pipeline-title">Overview</h2></div>
   </header>
   <figure>
-    <a href="figures/pipeline.pdf?v=1637" aria-label="Open the full-size ROAM-GS pipeline diagram">
-      <img loading="lazy" decoding="async" width="2600" height="1308" src="figures/pipeline-overview.webp?v=1637" alt="A posed RGB-D capture updates the Gaussian map, occupancy grid, and surface memory. Persistent goals guide travel to a target region. Selective views score short, medium, and long paths. The agent executes the selected path prefix and captures the next RGB-D image at its endpoint.">
-    </a>
+    <img loading="lazy" decoding="async" width="2600" height="1308" src="figures/pipeline-overview.webp?v=1637" alt="A posed RGB-D capture updates the Gaussian map, occupancy grid, and surface memory. Persistent goals guide travel to a target region. Selective views score short, medium, and long paths. The agent executes the selected path prefix and captures the next RGB-D image at its endpoint.">
     <figcaption class="method-overview"><strong><span class="method-name">ROAM-GS</span> is a <span class="concept training-free">training-free</span> framework for active multi-room reconstruction.</strong> At time t, the agent first records a posed RGB-D capture, which incrementally updates the 3D Gaussian map, the voxel occupancy grid, and the <strong class="concept memory">Surface Reconstruction Memory</strong> of post-update defects and viewing directions. A <strong class="concept goal">persistent goal</strong> is then held across decisions, crediting transit with the value still remaining at its target region, while <strong class="concept views">selective views</strong> score variable-horizon prefixes toward candidate goals by rendering-free projection through the memory under a single score S&nbsp;=&nbsp;B&nbsp;+&nbsp;V. The agent executes the highest-scoring prefix without sensing and captures only at its endpoint, releasing the goal once arrival captures stop measurably improving it, before repeating this process in the next planning loop. In this figure, the persistent goal runs through the search, travel, and observe stages at the top; below, the orange pose marks the endpoint that is actually captured, while the hollow query poses along the route are credited from memory without being captured.</figcaption>
   </figure>
 </section>
