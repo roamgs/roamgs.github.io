@@ -103,6 +103,18 @@
     glide=requestAnimationFrame(nextFrame)
   })
 
+  // Animate only the gain. Reset off screen so small scrolls never reverse a visible bar.
+  const coverage = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.intersectionRatio >= .8) entry.target.classList.remove('at-baseline')
+      else if (!entry.isIntersecting) entry.target.classList.add('at-baseline')
+    }
+  }, {threshold:[0,.8]})
+  for (const row of document.querySelectorAll('#abstract .coverage .interval')) {
+    row.classList.add('at-baseline')
+    coverage.observe(row)
+  }
+
   // First entry only. Without script, all content is already in its final, readable position.
   if (typeof Element.prototype.animate === 'function') {
     const onScreen = new Set()
